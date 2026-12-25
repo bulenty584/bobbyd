@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+  <style>
+    body { max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; color: #fff; background: #000; font: 1.05rem/1.65 "Times New Roman", Times, Georgia, serif; }
+    a { color: #174ea6; }
+    header, footer { margin: 2rem 0; }
+    h1, h2 { line-height: 1.2; }
+    article { margin: 2.5rem 0; }
+    time { color: #fff; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer>
+	{{ if not .IsHome }} 
+	<a href='/'>Home </a>
+	{{ end }}
+  </footer>
+</body>
+</html>

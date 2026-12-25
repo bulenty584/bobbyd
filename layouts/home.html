@@ -1,0 +1,12 @@
+{{ define "main" }}
+<h1>{{ .Site.Title }}</h1>
+<p>Notes on Bob Dylan’s songs and lyrics.</p>
+<h2>Albums</h2>
+<ul>
+  {{ range site.Sections.ByTitle }}
+  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+  {{ else }}
+  <li>No albums yet.</li>
+  {{ end }}
+</ul>
+{{ end }}

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+<h2>Songs</h2>
+<ul>
+  {{ range .RegularPages.ByTitle }}
+  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+  {{ else }}
+  <li>No reviews yet.</li>
+  {{ end }}
+</ul>
+{{ end }}
